@@ -1,0 +1,12 @@
+name: Power Platform Deploy
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Connect to Power Platform
+        run: pac auth create --applicationId ${{ secrets.POWER_PLATFORM_CLIENT_ID }} --clientSecret ${{ secrets.POWER_PLATFORM_CLIENT_SECRET }} --tenant example-tenant-id --environment example-environment-url
